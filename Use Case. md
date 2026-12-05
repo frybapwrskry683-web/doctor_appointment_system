@@ -1,0 +1,37 @@
+useCaseDiagram
+    actor "User (Consumer)" as User
+    actor "Content Creator" as Creator
+    actor "System Admin" as Admin
+    actor "Advertiser" as Advertiser
+
+    package "Instagram System" {
+        usecase "View Feed" as UC1
+        usecase "Like/Comment on Post" as UC2
+        usecase "Search Users/Hashtags" as UC3
+        usecase "Follow/Unfollow" as UC4
+        usecase "Upload Photo/Video" as UC5
+        usecase "Post Story" as UC6
+        usecase "Direct Message" as UC7
+        usecase "Create Ad Campaign" as UC8
+        usecase "Manage Users/Content" as UC9
+        usecase "Analyze Insights" as UC10
+    }
+
+    %% Relationships for User
+    User --> UC1
+    User --> UC2
+    User --> UC3
+    User --> UC4
+    User --> UC7
+
+    %% Relationships for Creator (Creator is a special User)
+    Creator --|> User
+    Creator --> UC5
+    Creator --> UC6
+    Creator --> UC10
+
+    %% Relationships for Advertiser
+    Advertiser --> UC8
+
+    %% Relationships for Admin
+    Admin --> UC9
